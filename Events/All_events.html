@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>JS Events with Functions</title>
+
+<style>
+  body { font-family: system-ui; padding: 20px; }
+  .box {
+    width: 120px;
+    height: 120px;
+    background: #e63946;
+    margin: 10px 0;
+    transition: background 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<button id="clickBtn">Click</button>
+<input id="textInput" placeholder="Type here" />
+<select id="selectBox">
+  <option value="">Select</option>
+  <option>HTML</option>
+  <option>CSS</option>
+  <option>JS</option>
+</select>
+
+<div class="box" id="box"></div>
+
+<form id="form">
+  <input required placeholder="Name" />
+  <button>Submit</button>
+</form>
+
+<script>
+"use strict";
+
+/* DOM REFERENCES */
+const clickBtn = document.getElementById("clickBtn");
+const textInput = document.getElementById("textInput");
+const selectBox = document.getElementById("selectBox");
+const box = document.getElementById("box");
+const form = document.getElementById("form");
+
+/* EVENT HANDLER FUNCTIONS */
+
+// Mouse event
+function handleClick() {
+  console.log("Mouse event: click");
+}
+
+// Keyboard event
+function handleKeydown(event) {
+  console.log("Keyboard event:", event.key);
+}
+
+// Change event
+function handleChange(event) {
+  console.log("Change event:", event.target.value);
+}
+
+// Mouse enter
+function handleMouseEnter() {
+  box.style.background = "#457b9d";
+}
+
+// Mouse leave
+function handleMouseLeave() {
+  box.style.background = "#e63946";
+}
+
+// Form submit
+function handleSubmit(event) {
+  event.preventDefault();
+  console.log("Form event: submit");
+}
+
+// Window resize
+function handleResize() {
+  console.log("Window resized");
+}
+
+// Clipboard event
+function handleCopy() {
+  console.log("Clipboard: copy");
+}
+
+// Custom event
+function handleAppInit(event) {
+  console.log("Custom event:", event.detail);
+}
+
+/* EVENT LISTENERS */
+clickBtn.addEventListener("click", handleClick);
+textInput.addEventListener("keydown", handleKeydown);
+selectBox.addEventListener("change", handleChange);
+box.addEventListener("mouseenter", handleMouseEnter);
+box.addEventListener("mouseleave", handleMouseLeave);
+form.addEventListener("submit", handleSubmit);
+window.addEventListener("resize", handleResize);
+document.addEventListener("copy", handleCopy);
+document.addEventListener("app:init", handleAppInit);
+
+/* DISPATCH CUSTOM EVENT */
+document.dispatchEvent(
+  new CustomEvent("app:init", { detail: "Application started" })
+);
+</script>
+
+</body>
+</html>
